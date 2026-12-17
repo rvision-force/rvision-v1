@@ -13,7 +13,7 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(null)
 
-  const plan = customPlan ?? selectedPlan ?? 'All 3 Modules — Rvision AI Care Pro'
+  const plan = customPlan ?? selectedPlan ?? 'All 3 Modules — Rvision Automation Suite Pro'
 
   const nameRef = useRef(null)
   const cardRef = useRef(null)
@@ -103,7 +103,7 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
             <div>
               <span className="rv-modal-eyebrow">
                 <SparklesIcon size={14} />
-                Rvision AI Care • Early Bird Offer
+                Rvision Automation Suite • Early Bird Offer
               </span>
               <h2 id="early-access-title" className="rv-modal-title">
                 Claim 50% Early Bird Discount
@@ -162,7 +162,7 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
           <form className="rv-gform-body" onSubmit={handleSubmit} noValidate>
             <div className="rv-gform-intro">
               <p>
-                Rvision AI Care is currently in active build. Fill this early-bird
+                Rvision Automation Suite is currently in active build. Fill this early-bird
                 form to reserve a <strong>50% discount</strong> and request a 1-on-1
                 demo for your team.
               </p>
@@ -178,8 +178,8 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
               >
                 <option value="1 Module — Core Focus">1 Module — Core Focus</option>
                 <option value="2 Modules — Growth Pair">2 Modules — Growth Pair</option>
-                <option value="All 3 Modules — Rvision AI Care Pro">
-                  All 3 Modules — Rvision AI Care Pro (Recommended)
+                <option value="All 3 Modules — Rvision Automation Suite Pro">
+                  All 3 Modules — Rvision Automation Suite Pro (Recommended)
                 </option>
               </select>
             </div>

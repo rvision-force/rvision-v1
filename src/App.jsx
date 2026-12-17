@@ -149,7 +149,7 @@ function App() {
   const [isGiveawayOpen, setIsGiveawayOpen] = useState(false)
   const [isEarlyAccessOpen, setIsEarlyAccessOpen] = useState(false)
   const [selectedPlanName, setSelectedPlanName] = useState(
-    'All 3 Modules — Rvision AI Care Pro'
+    'All 3 Modules — Rvision Automation Suite Pro'
   )
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeWorkflowId, setActiveWorkflowId] = useState(AUTOMATION_WORKFLOWS[0].id)
@@ -216,7 +216,7 @@ function App() {
           </a>
 
           <nav className="rv-nav" aria-label="Primary Navigation">
-            <a href="#ai-care">AI Care</a>
+            <a href="#ai-care">Automation Tool</a>
             <a href="#solutions">Solutions</a>
             <a href="#automation">Automation Tools</a>
             <a href="#giveaway">Giveaway</a>

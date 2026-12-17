@@ -165,7 +165,7 @@ export const AI_CARE_PLANS = [
   {
     id: 'full-suite',
     tier: 'All 3 Modules',
-    name: 'Rvision AI Care Pro',
+    name: 'Rvision Automation Suite Pro',
     subtitle: 'Complete Facebook automation suite: Publishing, Pages & Groups.',
     priceLabel: 'Flagship Suite',
     periodLabel: 'Early-access founder pricing available',
