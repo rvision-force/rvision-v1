@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import rvisionCover from './assets/rvision-cover.jpg'
-import rvisionLogo from './assets/rvision-logo.jpg'
+import rvisionLogo from './assets/rvision-logo.png'
 import rvisionLogoDark from './assets/rvision-logo-dark.jpg'
 import rvisionMark from './assets/rvision-mark.jpg'
 import { EarlyAccessModal } from './components/EarlyAccessModal'
@@ -211,7 +211,7 @@ function App() {
             <img
               src={rvisionLogo}
               alt="Rvision — Build • Automate • Grow"
-              className="rv-brand-logo"
+              className="rv-brand-logo "
             />
           </a>
 
@@ -514,7 +514,7 @@ function App() {
         {/* Rvision AI Care — Premium Flagship Product Section */}
         <section id="ai-care" className="rv-care-section">
           <div className="rv-care-bg-glow" aria-hidden="true" />
-          <div className="container rv-care-inner">
+          <div className="container rv-care-inner rv-care-blurred" aria-hidden="true" inert>
             <div className="rv-care-header">
               <div className="rv-care-badge-row">
                 <span className="rv-care-premium-pill">
@@ -770,6 +770,44 @@ function App() {
                 <div>
                   <WhatsAppIcon size={18} />
                   <span>Dedicated Setup &amp; Support Group</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Blurred Section Overlay */}
+          <div className="rv-care-overlay">
+            <div className="rv-care-overlay-sticky">
+              <div className="rv-care-coming-card">
+                <div className="rv-care-coming-glow" aria-hidden="true" />
+                <span className="rv-care-coming-badge">
+                  <span className="rv-care-coming-dot" aria-hidden="true" />
+                  <SparklesIcon size={14} />
+                  RVISION AI CARE • IN THE WORKS
+                </span>
+                <h2 className="rv-care-coming-title">
+                  Building Something{' '}
+                  <span className="rv-care-accent rv-care-shimmer">Amazing</span>{' '}
+                  for You Guys.
+                </h2>
+                <p className="rv-care-coming-sub">
+                  Our next-generation automation suite is currently under active
+                  development. Stay tuned for launch updates and early access.
+                </p>
+                <div className="rv-care-coming-loader" aria-hidden="true">
+                  <span className="rv-care-coming-bar" />
+                </div>
+                <div className="rv-care-coming-actions">
+                  <button
+                    type="button"
+                    className="rv-btn rv-btn-orange rv-btn-lg"
+                    onClick={() =>
+                      openEarlyAccess('All 3 Modules — Rvision AI Care Pro')
+                    }
+                  >
+                    <SparklesIcon size={18} />
+                    Notify Me &amp; Request Early Access
+                  </button>
                 </div>
               </div>
             </div>

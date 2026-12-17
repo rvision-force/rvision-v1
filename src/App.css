@@ -84,8 +84,8 @@
 }
 
 .rv-brand-logo {
-  height: 52px;
-  width: auto;
+  height: 80px;
+  width: 240px;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
@@ -1500,7 +1500,7 @@
 /* Rvision AI Care — Premium Flagship Product Section */
 .rv-care-section {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding: 88px 0;
   background: linear-gradient(160deg, #020c22 0%, #031538 55%, #072255 100%);
   color: #e6eefc;
@@ -1519,6 +1519,211 @@
 .rv-care-inner {
   position: relative;
   z-index: 1;
+}
+
+.rv-care-blurred {
+  filter: blur(13px) saturate(0.75) brightness(0.7);
+  transform: scale(1.015);
+  transform-origin: center top;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Blurred Section Overlay */
+.rv-care-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 64px 20px;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(2, 12, 34, 0.25) 0%,
+    rgba(2, 12, 34, 0.62) 100%
+  );
+  backdrop-filter: blur(4px);
+}
+
+.rv-care-overlay-sticky {
+  position: sticky;
+  top: 96px;
+  min-height: min(540px, calc(100vh - 140px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rv-care-coming-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 660px;
+  text-align: center;
+  padding: 44px 36px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    155deg,
+    rgba(6, 25, 68, 0.88) 0%,
+    rgba(2, 13, 38, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 170, 0, 0.14) inset;
+  backdrop-filter: blur(18px);
+  animation: rvCareFloat 5.5s ease-in-out infinite;
+}
+
+.rv-care-coming-glow {
+  position: absolute;
+  inset: -45%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0, 136, 255, 0.24), transparent 46%),
+    radial-gradient(circle at 72% 68%, rgba(255, 122, 0, 0.22), transparent 46%);
+  pointer-events: none;
+  animation: rvCareGlowDrift 10s linear infinite;
+}
+
+.rv-care-coming-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffd37a;
+  background: rgba(255, 170, 0, 0.14);
+  border: 1px solid rgba(255, 187, 0, 0.38);
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 20px;
+}
+
+.rv-care-coming-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff9500;
+  box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.65);
+  animation: rvCareDotPulse 2s ease-out infinite;
+}
+
+.rv-care-coming-title {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.rv-care-shimmer {
+  background-size: 200% auto;
+  animation: rvCareShimmer 4s linear infinite;
+}
+
+.rv-care-coming-sub {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin: 0 auto 24px;
+  font-size: 1rem;
+  color: #c5d6f2;
+}
+
+.rv-care-coming-loader {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 78%);
+  height: 5px;
+  margin: 0 auto 28px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.rv-care-coming-bar {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #0088ff 0%, #ff8800 60%, #ffcc4d 100%);
+  box-shadow: 0 0 14px rgba(255, 136, 0, 0.65);
+  animation: rvCareProgressSlide 2.2s ease-in-out infinite;
+}
+
+.rv-care-coming-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes rvCareFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes rvCareGlowDrift {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes rvCareDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 149, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 149, 0, 0);
+  }
+}
+
+@keyframes rvCareShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes rvCareProgressSlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  50% {
+    transform: translateX(125%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-care-coming-card,
+  .rv-care-coming-glow,
+  .rv-care-coming-dot,
+  .rv-care-shimmer,
+  .rv-care-coming-bar {
+    animation: none;
+  }
 }
 
 .rv-care-header {
@@ -2142,7 +2347,8 @@
   }
 
   .rv-brand-logo {
-    height: 42px;
+    height: 60px;
+    width: 180px;
   }
 
   .rv-hero {
@@ -2156,5 +2362,13 @@
   .rv-modal-header,
   .rv-gform-body {
     padding-inline: 18px;
+  }
+
+  .rv-care-overlay {
+    padding: 40px 14px;
+  }
+
+  .rv-care-coming-card {
+    padding: 32px 22px;
   }
 }
