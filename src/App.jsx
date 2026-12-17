@@ -301,7 +301,7 @@ function App() {
                   onClick={openGiveawayForm}
                 >
                   <GiftIcon size={18} />
-                  Free Entry
+                  Facebook Account Giveaway
                 </button>
                 <a href="#ai-care" className="rv-btn rv-btn-outline rv-btn-lg">
                   <SparklesIcon size={17} />
@@ -499,7 +499,7 @@ function App() {
                     onClick={openGiveawayForm}
                   >
                     <GiftIcon size={18} />
-                    Free Entry
+                   Facebook Account Giveaway
                   </button>
 
                   <span className="rv-entry-footnote">
@@ -783,7 +783,7 @@ function App() {
                 <span className="rv-care-coming-badge">
                   <span className="rv-care-coming-dot" aria-hidden="true" />
                   <SparklesIcon size={14} />
-                  RVISION AI CARE • IN THE WORKS
+                  RVISION Thing • IN THE WORKS
                 </span>
                 <h2 className="rv-care-coming-title">
                   Building Something{' '}
@@ -958,7 +958,7 @@ function App() {
                 onClick={openGiveawayForm}
               >
                 <GiftIcon size={18} />
-                Free Entry
+                Facebook Account Giveaway
               </button>
             </div>
           </div>
