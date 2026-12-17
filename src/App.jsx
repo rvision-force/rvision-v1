@@ -199,7 +199,7 @@ function App() {
             className="rv-strip-cta"
             onClick={openGiveawayForm}
           >
-            Free Entry <ArrowRightIcon size={14} />
+            FB Account Giveaway <ArrowRightIcon size={14} />
           </button>
         </div>
       </div>
@@ -400,7 +400,7 @@ function App() {
                   </div>
                   <h3>Facebook Account Giveaway</h3>
                   <p>
-                    Click <strong>Free Entry</strong> to open the form and submit
+                    Click <strong>FB Account </strong> to open the form and submit
                     your Name, Email &amp; WhatsApp number.
                   </p>
                   <button

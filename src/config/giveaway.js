@@ -15,8 +15,10 @@ export const GIVEAWAY_CONFIG = {
   badge: 'FREE ENTRY • ACTIVE NOW',
   subtitle:
     'Enter your Name, Email, and WhatsApp Number below for a verified free entry into Rvision’s Facebook Account Giveaway.',
-  googleFormEmbedUrl: '',
-  googleFormDirectUrl: '',
+  googleFormEmbedUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSfpKHGxnVaAp-Fq_gfaDpVSau6_C8agoL2RFbnoGQd-Brlevw/viewform?embedded=true',
+  googleFormDirectUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSfpKHGxnVaAp-Fq_gfaDpVSau6_C8agoL2RFbnoGQd-Brlevw/viewform',
   googleFormPostUrl: '',
   entryIds: {
     name: 'entry.000000001',
