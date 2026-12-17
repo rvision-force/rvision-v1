@@ -1,0 +1,109 @@
+/* Rvision Brand System — derived directly from Rvision Logo Mark & Wordmark */
+:root {
+  /* Core Brand Colors */
+  --rv-navy: #021e54;
+  --rv-navy-deep: #01143a;
+  --rv-navy-soft: #0b2d6e;
+  --rv-blue: #0057e7;
+  --rv-blue-bright: #0088ff;
+  --rv-orange: #ff5500;
+  --rv-amber: #ff9500;
+  --rv-gold: #ffbb00;
+
+  /* Neutrals & Surfaces */
+  --rv-bg: #ffffff;
+  --rv-surface: #f7f9fc;
+  --rv-surface-alt: #eef3fa;
+  --rv-border: #e1e8f2;
+  --rv-border-strong: #c8d5e8;
+  --rv-text: #3b4b68;
+  --rv-text-muted: #64748b;
+  --rv-heading: #021e54;
+
+  /* Gradients */
+  --rv-grad-orange: linear-gradient(135deg, #ff4500 0%, #ff8800 55%, #ffbb00 100%);
+  --rv-grad-blue: linear-gradient(135deg, #021e54 0%, #0057e7 60%, #0088ff 100%);
+  --rv-grad-brand: linear-gradient(90deg, #0057e7 0%, #ff5500 60%, #ffaa00 100%);
+
+  /* Shadows */
+  --rv-shadow-sm: 0 2px 8px rgba(2, 30, 84, 0.06);
+  --rv-shadow-md: 0 12px 32px -8px rgba(2, 30, 84, 0.12);
+  --rv-shadow-lg: 0 24px 56px -12px rgba(2, 30, 84, 0.22);
+  --rv-shadow-orange: 0 10px 28px -6px rgba(255, 85, 0, 0.42);
+  --rv-shadow-blue: 0 10px 28px -6px rgba(0, 87, 231, 0.32);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--rv-text);
+  background-color: var(--rv-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--rv-heading);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 3px solid var(--rv-blue-bright);
+  outline-offset: 2px;
+}
