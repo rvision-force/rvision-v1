@@ -545,7 +545,7 @@ function App() {
                   }
                 >
                   <SparklesIcon size={18} />
-                  Request Live Demo &amp; Early Access
+                  Claim 50% Early Bird Discount
                 </button>
                 <a href="#ai-care-plans" className="rv-btn rv-btn-glass rv-btn-lg">
                   View Modular Plans

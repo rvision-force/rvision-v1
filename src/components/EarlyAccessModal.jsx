@@ -63,6 +63,8 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
       whatsapp: whatsapp.trim(),
       plan,
       notes: notes.trim(),
+      discountEligible: true,
+      discountPercent: 50,
       createdAt: new Date().toISOString(),
     }
 
@@ -101,10 +103,10 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
             <div>
               <span className="rv-modal-eyebrow">
                 <SparklesIcon size={14} />
-                Rvision AI Care • Premium Early Access
+                Rvision AI Care • Early Bird Offer
               </span>
               <h2 id="early-access-title" className="rv-modal-title">
-                Request Live Demo &amp; Early Access
+                Claim 50% Early Bird Discount
               </h2>
             </div>
           </div>
@@ -126,10 +128,15 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
             </div>
             <h3>Early Access Request Received!</h3>
             <p className="rv-success-copy">
-              Thank you, <strong>{submitted.name}</strong>. Our Rvision team has
-              reserved your walkthrough request for <strong>{submitted.plan}</strong>.
+              Thank you, <strong>{submitted.name}</strong>. A <strong>50% Early Bird
+              discount</strong> has been reserved for your walkthrough request:
+              <strong> {submitted.plan}</strong>.
             </p>
             <div className="rv-ticket-box">
+              <div className="rv-ticket-row">
+                <span>Early Bird Benefit</span>
+                <strong>50% Discount</strong>
+              </div>
               <div className="rv-ticket-row">
                 <span>Reference ID</span>
                 <code>{submitted.refId}</code>
@@ -155,8 +162,9 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
           <form className="rv-gform-body" onSubmit={handleSubmit} noValidate>
             <div className="rv-gform-intro">
               <p>
-                Rvision AI Care is currently in active build. Reserve a 1-on-1 demo
-                and lock in founder early-access pricing for your team.
+                Rvision AI Care is currently in active build. Fill this early-bird
+                form to reserve a <strong>50% discount</strong> and request a 1-on-1
+                demo for your team.
               </p>
             </div>
 
@@ -243,7 +251,7 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
 
             <button type="submit" className="rv-btn rv-btn-primary rv-btn-lg rv-btn-full">
               <SparklesIcon size={17} />
-              Request Demo &amp; Early Access
+              Claim My 50% Early Bird Discount
             </button>
           </form>
         )}
