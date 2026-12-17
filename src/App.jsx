@@ -230,7 +230,7 @@ function App() {
               onClick={openGiveawayForm}
             >
               <GiftIcon size={16} />
-              Free Entry
+             
             </button>
             <button
               type="button"
@@ -247,7 +247,7 @@ function App() {
         {isMobileMenuOpen && (
           <nav className="rv-mobile-nav container" aria-label="Mobile Navigation">
             <a href="#ai-care" onClick={() => setIsMobileMenuOpen(false)}>
-              AI Care (Flagship)
+              Automation Tool (Flagship)
             </a>
             <a href="#solutions" onClick={() => setIsMobileMenuOpen(false)}>
               Solutions
@@ -305,7 +305,7 @@ function App() {
                 </button>
                 <a href="#ai-care" className="rv-btn rv-btn-outline rv-btn-lg">
                   <SparklesIcon size={17} />
-                  Explore Rvision AI Care
+                  Explore Rvision Automation Suite
                 </a>
               </div>
 
@@ -526,7 +526,7 @@ function App() {
                 </span>
               </div>
               <h2>
-                Rvision <span className="rv-care-accent">AI Care</span> —
+                Rvision <span className="rv-care-accent">Automation Tool</span> —
                 Automatic Listing &amp; Facebook Suite
               </h2>
               <p>
@@ -541,7 +541,7 @@ function App() {
                   type="button"
                   className="rv-btn rv-btn-orange rv-btn-lg"
                   onClick={() =>
-                    openEarlyAccess('All 3 Modules — Rvision AI Care Pro')
+                    openEarlyAccess('All 3 Modules — Rvision Automation Suite Pro')
                   }
                 >
                   <SparklesIcon size={18} />
@@ -556,7 +556,7 @@ function App() {
 
             {/* Interactive 3-Module Workspace Explorer */}
             <div className="rv-care-explorer">
-              <div className="rv-care-tabs" role="tablist" aria-label="AI Care Modules">
+              <div className="rv-care-tabs" role="tablist" aria-label="Automation Tool Modules">
                 {AI_CARE_MODULES.map((mod) => (
                   <button
                     key={mod.id}
@@ -613,7 +613,7 @@ function App() {
                       type="button"
                       className="rv-hub-cta-link"
                       onClick={() =>
-                        openEarlyAccess('All 3 Modules — Rvision AI Care Pro')
+                        openEarlyAccess('All 3 Modules — Rvision Automation Suite Pro')
                       }
                     >
                       Book Walkthrough →
@@ -667,7 +667,7 @@ function App() {
                   type="button"
                   className="rv-btn rv-btn-orange"
                   onClick={() =>
-                    openEarlyAccess('All 3 Modules — Rvision AI Care Pro')
+                    openEarlyAccess('All 3 Modules — Rvision Automation Suite Pro')
                   }
                 >
                   <SparklesIcon size={17} />
@@ -678,7 +678,7 @@ function App() {
               <div
                 className="rv-feature-matrix-card"
                 role="region"
-                aria-label="Rvision AI Care Supported Features"
+                aria-label="Rvision Automation Suite Supported Features"
               >
                 <div className="rv-matrix-head">
                   <span>Feature</span>
@@ -711,7 +711,7 @@ function App() {
                 <span>MODULAR LICENSING</span>
                 <h3>Choose the Modules Your Team Needs</h3>
                 <p>
-                  Start with one module or unlock the full Rvision AI Care Pro
+                  Start with one module or unlock the full Rvision Automation Suite Pro
                   workspace with 1-on-1 onboarding and dedicated support.
                 </p>
               </div>
@@ -802,7 +802,7 @@ function App() {
                     type="button"
                     className="rv-btn rv-btn-orange rv-btn-lg"
                     onClick={() =>
-                      openEarlyAccess('All 3 Modules — Rvision AI Care Pro')
+                      openEarlyAccess('All 3 Modules — Rvision Automation Suite Pro')
                     }
                   >
                     <SparklesIcon size={18} />
@@ -992,7 +992,7 @@ function App() {
             </div>
             <div>
               <h4>Platform</h4>
-              <a href="#ai-care">Rvision AI Care</a>
+              <a href="#ai-care">Rvision Automation Suite</a>
               <a href="#automation">Automation Studio</a>
               <a href="#giveaway">Facebook Giveaway</a>
               <a href="#process">Build • Automate • Grow</a>
