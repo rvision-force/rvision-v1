@@ -21,7 +21,7 @@ const ROUTES = {
 }
 
 const getPath = () => {
-  const p = window.location.hash.replace(/^#/, '') || '/'
+  const p = window.location.pathname.replace(/\/+$/, '') || '/'
   return ROUTES[p] ? p : '/'
 }
 
@@ -43,12 +43,25 @@ function App() {
   })
 
   useEffect(() => {
-    const onHash = () => {
+    const onPop = () => {
       setPath(getPath())
       window.scrollTo(0, 0)
     }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = e.target.closest('a')
+      if (!a || a.target || a.origin !== window.location.origin) return
+      if (!ROUTES[a.pathname.replace(/\/+$/, '') || '/']) return
+      e.preventDefault()
+      if (a.pathname !== window.location.pathname) window.history.pushState({}, '', a.pathname)
+      onPop()
+    }
+    window.addEventListener('popstate', onPop)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      document.removeEventListener('click', onClick)
+    }
   }, [])
 
   const openGiveawayForm = () => setIsGiveawayOpen(true)
@@ -86,7 +99,7 @@ function App() {
       {/* Header / Navbar */}
       <header className="rv-header">
         <div className="container rv-header-inner">
-          <a href="#/" className="rv-brand" aria-label="Rvision Home">
+          <a href="/" className="rv-brand" aria-label="Rvision Home">
             <img
               src={rvisionLogo}
               alt="Rvision — Build • Automate • Grow"
@@ -95,10 +108,10 @@ function App() {
           </a>
 
           <nav className="rv-nav" aria-label="Primary Navigation">
-            <a href="#/automation-suite">Automation Suite</a>
-            <a href="#/solutions">Solutions</a>
-            <a href="#/automation-tools">Automation Tools</a>
-            <a href="#/giveaway">Giveaway</a>
+            <a href="/automation-suite">Automation Suite</a>
+            <a href="/solutions">Solutions</a>
+            <a href="/automation-tools">Automation Tools</a>
+            <a href="/giveaway">Giveaway</a>
           </nav>
 
           <div className="rv-header-actions">
@@ -124,16 +137,16 @@ function App() {
 
         {isMobileMenuOpen && (
           <nav className="rv-mobile-nav container" aria-label="Mobile Navigation">
-            <a href="#/automation-suite" onClick={() => setIsMobileMenuOpen(false)}>
+            <a href="/automation-suite" onClick={() => setIsMobileMenuOpen(false)}>
               Automation Suite
             </a>
-            <a href="#/solutions" onClick={() => setIsMobileMenuOpen(false)}>
+            <a href="/solutions" onClick={() => setIsMobileMenuOpen(false)}>
               Solutions
             </a>
-            <a href="#/automation-tools" onClick={() => setIsMobileMenuOpen(false)}>
+            <a href="/automation-tools" onClick={() => setIsMobileMenuOpen(false)}>
               Automation Tools
             </a>
-            <a href="#/giveaway" onClick={() => setIsMobileMenuOpen(false)}>
+            <a href="/giveaway" onClick={() => setIsMobileMenuOpen(false)}>
               Giveaway
             </a>
           </nav>
@@ -148,7 +161,7 @@ function App() {
       <footer className="rv-footer">
         <div className="container rv-footer-inner">
           <div className="rv-footer-brand">
-            <a href="#/" className="rv-footer-logo-link" aria-label="Rvision Home">
+            <a href="/" className="rv-footer-logo-link" aria-label="Rvision Home">
               <img
                 src={rvisionLogoDark}
                 alt="Rvision — Build • Automate • Grow"
@@ -164,17 +177,17 @@ function App() {
           <div className="rv-footer-links">
             <div>
               <h4>Solutions</h4>
-              <a href="#/solutions">Task Automation Tools</a>
-              <a href="#/solutions">Web Development</a>
-              <a href="#/solutions">Software Development</a>
-              <a href="#/solutions">I.T. Consulting</a>
+              <a href="/solutions">Task Automation Tools</a>
+              <a href="/solutions">Web Development</a>
+              <a href="/solutions">Software Development</a>
+              <a href="/solutions">I.T. Consulting</a>
             </div>
             <div>
               <h4>Platform</h4>
-              <a href="#/automation-suite">Rvision Automation Suite</a>
-              <a href="#/automation-tools">Automation Studio</a>
-              <a href="#/giveaway">Facebook Giveaway</a>
-              <a href="#/">Build • Automate • Grow</a>
+              <a href="/automation-suite">Rvision Automation Suite</a>
+              <a href="/automation-tools">Automation Studio</a>
+              <a href="/giveaway">Facebook Giveaway</a>
+              <a href="/">Build • Automate • Grow</a>
               <button
                 type="button"
                 className="rv-footer-link-btn"

@@ -43,7 +43,7 @@ export default function HomePage() {
                   <GiftIcon size={18} />
                   Facebook Account Giveaway
                 </button>
-                <a href="#/automation-suite" className="rv-btn rv-btn-outline rv-btn-lg">
+                <a href="/automation-suite" className="rv-btn rv-btn-outline rv-btn-lg">
                   <SparklesIcon size={17} />
                   Explore Rvision Automation Suite
                 </a>
