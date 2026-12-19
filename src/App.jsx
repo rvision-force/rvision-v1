@@ -20,6 +20,13 @@ const ROUTES = {
   '/giveaway': GiveawayPage,
 }
 
+const NAV_LINKS = [
+  ['/automation-suite', 'Automation Suite'],
+  ['/solutions', 'Solutions'],
+  ['/automation-tools', 'Automation Tools'],
+  ['/giveaway', 'Giveaway'],
+]
+
 const getPath = () => {
   const p = window.location.pathname.replace(/\/+$/, '') || '/'
   return ROUTES[p] ? p : '/'
@@ -108,10 +115,15 @@ function App() {
           </a>
 
           <nav className="rv-nav" aria-label="Primary Navigation">
-            <a href="/automation-suite">Automation Suite</a>
-            <a href="/solutions">Solutions</a>
-            <a href="/automation-tools">Automation Tools</a>
-            <a href="/giveaway">Giveaway</a>
+            {NAV_LINKS.map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className={path === href ? 'is-active' : ''}
+              >
+                {label}
+              </a>
+            ))}
           </nav>
 
           <div className="rv-header-actions">
