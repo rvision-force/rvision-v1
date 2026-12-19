@@ -10,7 +10,6 @@ import GiveawayPage from './pages/GiveawayPage'
 import AutomationSuitePage from './pages/AutomationSuitePage'
 import SolutionsPage from './pages/SolutionsPage'
 import AutomationStudioPage from './pages/AutomationStudioPage'
-import ProcessPage from './pages/ProcessPage'
 import './App.css'
 
 const ROUTES = {
@@ -19,7 +18,6 @@ const ROUTES = {
   '/solutions': SolutionsPage,
   '/automation-tools': AutomationStudioPage,
   '/giveaway': GiveawayPage,
-  '/how-we-work': ProcessPage,
 }
 
 const getPath = () => {
@@ -101,7 +99,6 @@ function App() {
             <a href="#/solutions">Solutions</a>
             <a href="#/automation-tools">Automation Tools</a>
             <a href="#/giveaway">Giveaway</a>
-            <a href="#/how-we-work">How We Work</a>
           </nav>
 
           <div className="rv-header-actions">
@@ -138,9 +135,6 @@ function App() {
             </a>
             <a href="#/giveaway" onClick={() => setIsMobileMenuOpen(false)}>
               Giveaway
-            </a>
-            <a href="#/how-we-work" onClick={() => setIsMobileMenuOpen(false)}>
-              How We Work
             </a>
           </nav>
         )}
@@ -180,7 +174,7 @@ function App() {
               <a href="#/automation-suite">Rvision Automation Suite</a>
               <a href="#/automation-tools">Automation Studio</a>
               <a href="#/giveaway">Facebook Giveaway</a>
-              <a href="#/how-we-work">Build • Automate • Grow</a>
+              <a href="#/">Build • Automate • Grow</a>
               <button
                 type="button"
                 className="rv-footer-link-btn"

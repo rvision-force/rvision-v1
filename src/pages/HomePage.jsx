@@ -1,4 +1,5 @@
 import { useApp } from '../AppContext'
+import { PILLARS } from '../config/content'
 import rvisionCover from '../assets/rvision-cover.jpg'
 import { ArrowRightIcon, BoltIcon, CheckCircleIcon, CodeIcon, GiftIcon, GoogleFormIcon, SparklesIcon } from '../components/Icons'
 
@@ -155,6 +156,31 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        <section id="process" className="rv-section">
+          <div className="container">
+            <div className="rv-section-head">
+              <span className="rv-section-eyebrow">OUR PHILOSOPHY</span>
+              <h2>Build • Automate • Grow</h2>
+              <p>
+                Every Rvision engagement follows the three core pillars from our
+                identity — delivering speed today and scalability tomorrow.
+              </p>
+            </div>
+
+            <div className="rv-pillars-grid">
+              {PILLARS.map((pillar) => (
+                <div key={pillar.title} className="rv-pillar-card">
+                  <span className={`rv-pillar-num rv-pillar-${pillar.color}`}>
+                    {pillar.step}
+                  </span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="rv-cta-band">
           <div className="container rv-cta-band-inner">
             <div>
