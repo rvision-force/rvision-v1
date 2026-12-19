@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useApp } from '../AppContext'
 import { PILLARS } from '../config/content'
 import rvisionCover from '../assets/rvision-cover.jpg'
@@ -5,6 +6,23 @@ import { ArrowRightIcon, BoltIcon, CheckCircleIcon, CodeIcon, GiftIcon, GoogleFo
 
 export default function HomePage() {
   const { openGiveawayForm, recentTicket } = useApp()
+  const processRef = useRef(null)
+
+  useEffect(() => {
+    const el = processRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('is-visible')
+          io.disconnect()
+        }
+      },
+      { threshold: 0.2 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
     <>
         <section className="rv-hero">
@@ -156,11 +174,15 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section id="process" className="rv-section">
+        <section id="process" ref={processRef} className="rv-section rv-process">
           <div className="container">
             <div className="rv-section-head">
               <span className="rv-section-eyebrow">OUR PHILOSOPHY</span>
-              <h2>Build • Automate • Grow</h2>
+              <h2>
+                Build <span className="rv-dot">•</span>{' '}
+                <span className="rv-text-gradient">Automate</span>{' '}
+                <span className="rv-dot">•</span> Grow
+              </h2>
               <p>
                 Every Rvision engagement follows the three core pillars from our
                 identity — delivering speed today and scalability tomorrow.
@@ -168,8 +190,12 @@ export default function HomePage() {
             </div>
 
             <div className="rv-pillars-grid">
-              {PILLARS.map((pillar) => (
-                <div key={pillar.title} className="rv-pillar-card">
+              {PILLARS.map((pillar, i) => (
+                <div
+                  key={pillar.title}
+                  className="rv-pillar-card"
+                  style={{ '--i': i }}
+                >
                   <span className={`rv-pillar-num rv-pillar-${pillar.color}`}>
                     {pillar.step}
                   </span>
