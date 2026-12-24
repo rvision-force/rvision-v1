@@ -295,18 +295,6 @@ export default function AutomationSuitePage() {
                 <div className="rv-care-coming-loader" aria-hidden="true">
                   <span className="rv-care-coming-bar" />
                 </div>
-                <div className="rv-care-coming-actions">
-                  <button
-                    type="button"
-                    className="rv-btn rv-btn-orange rv-btn-lg"
-                    onClick={() =>
-                      openEarlyAccess('All 3 Modules — Rvision Automation Suite Pro')
-                    }
-                  >
-                    <SparklesIcon size={18} />
-                    Notify Me &amp; Request Early Access
-                  </button>
-                </div>
               </div>
             </div>
           </div>
