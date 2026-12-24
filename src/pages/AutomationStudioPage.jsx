@@ -34,7 +34,7 @@ export default function AutomationStudioPage() {
               ))}
             </div>
 
-            <div className="rv-automation-panel" role="tabpanel">
+            <div key={activeWorkflow.id} className="rv-automation-panel" role="tabpanel">
               <div className="rv-auto-info">
                 <span className="rv-auto-badge">{activeWorkflow.badge}</span>
                 <h3>{activeWorkflow.title}</h3>

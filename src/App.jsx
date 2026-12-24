@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import rvisionLogo from './assets/rvision-logo.png'
 import rvisionLogoDark from './assets/rvision-logo-dark.jpg'
 import { AppContext } from './AppContext'
+import { useScrollReveal } from './useScrollReveal'
 import { EarlyAccessModal } from './components/EarlyAccessModal'
 import { GiveawayModal } from './components/GiveawayModal'
 import { ArrowRightIcon, CloseIcon, GiftIcon, MenuIcon } from './components/Icons'
@@ -76,6 +77,8 @@ function App() {
     if (planLabel) setSelectedPlanName(planLabel)
     setIsEarlyAccessOpen(true)
   }
+
+  useScrollReveal(path)
 
   const Page = ROUTES[path]
 
@@ -165,7 +168,7 @@ function App() {
         )}
       </header>
 
-      <main id="top">
+      <main id="top" key={path} className="rv-page">
         <Page />
       </main>
 

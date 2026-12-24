@@ -2625,3 +2625,102 @@
     animation: none;
   }
 }
+
+/* ===== Site-wide motion ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* page change */
+  .rv-page {
+    animation: rv-page-in 0.35s ease;
+  }
+
+  /* hero: content arrives in reading order */
+  .rv-hero-content > *,
+  .rv-hero-visual {
+    animation: rv-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .rv-hero-content > :nth-child(2) { animation-delay: 0.1s; }
+  .rv-hero-content > :nth-child(3) { animation-delay: 0.2s; }
+  .rv-hero-content > :nth-child(4) { animation-delay: 0.3s; }
+  .rv-hero-content > :nth-child(n + 5) { animation-delay: 0.4s; }
+  .rv-hero-visual { animation-delay: 0.25s; }
+
+  /* console card shows the bots at work */
+  .rv-pipeline-item {
+    animation: rv-slide-in 0.6s ease 0.7s backwards;
+  }
+  .rv-pipeline-item + .rv-pipeline-item {
+    animation-delay: 0.95s;
+  }
+  .rv-pipe-badge,
+  .rv-status-online,
+  .rv-hub-live {
+    animation: rv-breathe 2.2s ease-in-out infinite;
+  }
+
+  /* switching a tab brings in the new content */
+  .rv-auto-info,
+  .rv-care-module-copy,
+  .rv-care-hub-preview {
+    animation: rv-rise 0.45s ease backwards;
+  }
+  .rv-metric-box {
+    animation: rv-rise 0.45s ease 0.15s backwards;
+  }
+  .rv-hub-row {
+    animation: rv-slide-in 0.4s ease backwards;
+  }
+  .rv-hub-row:nth-child(2) { animation-delay: 0.1s; }
+  .rv-hub-row:nth-child(3) { animation-delay: 0.2s; }
+  .rv-hub-row:nth-child(n + 4) { animation-delay: 0.3s; }
+
+  /* automated flow: steps light up in the order they run */
+  .rv-flow-num {
+    animation: rv-step-run 3.6s ease-in-out infinite;
+  }
+  .rv-flow-node:nth-child(2) .rv-flow-num { animation-delay: 1.2s; }
+  .rv-flow-node:nth-child(3) .rv-flow-num { animation-delay: 2.4s; }
+
+  .rv-mobile-nav {
+    animation: rv-drop 0.25s ease;
+  }
+
+  /* press and hover feedback */
+  .rv-btn:active:not(:disabled),
+  .rv-tab-btn:active,
+  .rv-care-tab:active {
+    scale: 0.97;
+  }
+  .rv-btn svg {
+    transition: translate 0.2s ease;
+  }
+  .rv-btn:hover svg:last-child:not(:first-child) {
+    translate: 4px 0;
+  }
+  .rv-icon-box {
+    transition: rotate 0.25s ease, scale 0.25s ease;
+  }
+  .rv-solution-card:hover .rv-icon-box {
+    rotate: -8deg;
+    scale: 1.1;
+  }
+}
+
+@keyframes rv-page-in {
+  from { opacity: 0; }
+}
+@keyframes rv-rise {
+  from { opacity: 0; translate: 0 24px; }
+}
+@keyframes rv-slide-in {
+  from { opacity: 0; translate: -18px 0; }
+}
+@keyframes rv-drop {
+  from { opacity: 0; translate: 0 -10px; }
+}
+@keyframes rv-breathe {
+  50% { opacity: 0.55; }
+}
+@keyframes rv-step-run {
+  0%, 35%, 100% { scale: 1; filter: none; }
+  15% { scale: 1.2; filter: drop-shadow(0 0 8px rgba(255, 85, 0, 0.8)); }
+}

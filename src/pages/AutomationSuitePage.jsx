@@ -72,7 +72,7 @@ export default function AutomationSuitePage() {
                 ))}
               </div>
 
-              <div className="rv-care-module-panel" role="tabpanel">
+              <div key={activeCareModule.id} className="rv-care-module-panel" role="tabpanel">
                 <div className="rv-care-module-copy">
                   <span className="rv-care-module-badge">
                     {activeCareModule.badge}
