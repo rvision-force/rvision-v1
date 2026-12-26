@@ -143,6 +143,7 @@ export function GiveawayModal({ isOpen, onClose, onEntrySuccess }) {
   return (
     <div
       className="rv-modal-backdrop"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-labelledby="giveaway-modal-title"

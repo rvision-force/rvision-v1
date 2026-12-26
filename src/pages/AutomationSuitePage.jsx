@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../AppContext'
+import { scrollToElement } from '../smoothScroll'
 import { FlistoLaunch } from '../components/FlistoLaunch'
 import rvisionMark from '../assets/rvision-mark.jpg'
 import { AI_CARE_CAPABILITIES, AI_CARE_FEATURE_MATRIX, AI_CARE_MODULES, AI_CARE_PLANS } from '../config/aiCare'
@@ -48,7 +49,7 @@ export default function AutomationSuitePage() {
                   <SparklesIcon size={18} />
                   Claim 50% Early Bird Discount
                 </button>
-                <button type="button" className="rv-btn rv-btn-glass rv-btn-lg" onClick={() => document.getElementById('ai-care-plans')?.scrollIntoView({ behavior: 'smooth' })}>
+                <button type="button" className="rv-btn rv-btn-glass rv-btn-lg" onClick={() => scrollToElement(document.getElementById('ai-care-plans'))}>
                   View Modular Plans
                   <ArrowRightIcon size={17} />
                 </button>

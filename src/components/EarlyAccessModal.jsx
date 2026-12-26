@@ -87,6 +87,7 @@ export function EarlyAccessModal({ isOpen, selectedPlan, onClose }) {
   return (
     <div
       className="rv-modal-backdrop"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-labelledby="early-access-title"

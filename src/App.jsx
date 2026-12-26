@@ -3,6 +3,7 @@ import rvisionLogo from './assets/rvision-logo.png'
 import rvisionLogoDark from './assets/rvision-logo-dark.jpg'
 import { AppContext } from './AppContext'
 import { useScrollReveal } from './useScrollReveal'
+import { scrollToTop, useSmoothScroll } from './smoothScroll'
 import { EarlyAccessModal } from './components/EarlyAccessModal'
 import { GiveawayModal } from './components/GiveawayModal'
 import { ArrowRightIcon, CloseIcon, GiftIcon, MenuIcon } from './components/Icons'
@@ -53,7 +54,7 @@ function App() {
   useEffect(() => {
     const onPop = () => {
       setPath(getPath())
-      window.scrollTo(0, 0)
+      scrollToTop()
     }
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -79,6 +80,7 @@ function App() {
   }
 
   useScrollReveal(path)
+  useSmoothScroll(isGiveawayOpen || isEarlyAccessOpen)
 
   const Page = ROUTES[path]
 
