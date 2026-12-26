@@ -8,6 +8,10 @@ import './FlistoLaunch.css'
 // New Year's night, in the visitor's own time zone
 const LAUNCH_AT = new Date(2027, 0, 1, 0, 0, 0).getTime()
 
+// Offered only once the countdown has ended
+const DOWNLOAD_URL =
+  'https://github.com/nisar-ahmad-khan/flisto-releases/releases/latest/download/Flisto-Setup.exe'
+
 const SLOGAN = [
   { word: 'Secure', icon: ShieldIcon },
   { word: 'Fast', icon: BoltIcon },
@@ -66,7 +70,8 @@ export function FlistoLaunch() {
 
           <div className="fl-copy">
             <span className="fl-badge">
-              <SparklesIcon size={14} /> Big announcement · Launching New Year’s Night
+              <SparklesIcon size={14} />
+              {done ? 'Now available' : 'Big announcement · Launching New Year’s Night'}
             </span>
             <h1 id="flisto-title" className="fl-name">
               Flisto<span>.</span>
@@ -82,7 +87,7 @@ export function FlistoLaunch() {
             </ul>
 
             {done ? (
-              <p className="fl-live">🎆 Happy New Year! Flisto is launching.</p>
+              <p className="fl-live">🎆 Happy New Year! Flisto is here.</p>
             ) : (
               <div className="fl-countdown" role="timer" aria-label="Time until launch">
                 {units.map(([label, value]) => (
@@ -95,9 +100,15 @@ export function FlistoLaunch() {
             )}
 
             <div className="fl-actions">
-              <button type="button" className="rv-btn rv-btn-orange rv-btn-lg" disabled>
-                Coming soon
-              </button>
+              {done ? (
+                <a href={DOWNLOAD_URL} className="rv-btn rv-btn-orange rv-btn-lg">
+                  Download for Windows
+                </a>
+              ) : (
+                <button type="button" className="rv-btn rv-btn-orange rv-btn-lg" disabled>
+                  Coming soon
+                </button>
+              )}
               <button type="button" className="rv-btn rv-btn-glass rv-btn-lg" onClick={() => setBurst((n) => n + 1)}>
                 🎉 Celebrate with us
               </button>
