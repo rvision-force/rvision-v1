@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../AppContext'
+import { FlistoLaunch } from '../components/FlistoLaunch'
 import rvisionMark from '../assets/rvision-mark.jpg'
 import { AI_CARE_CAPABILITIES, AI_CARE_FEATURE_MATRIX, AI_CARE_MODULES, AI_CARE_PLANS } from '../config/aiCare'
 import { ArrowRightIcon, CheckCircleIcon, LayersIcon, ShieldIcon, SparklesIcon, WhatsAppIcon } from '../components/Icons'
@@ -10,6 +11,8 @@ export default function AutomationSuitePage() {
   const activeCareModule = AI_CARE_MODULES.find((m) => m.id === activeCareModuleId) || AI_CARE_MODULES[0]
   return (
     <>
+        <FlistoLaunch />
+
         <section id="ai-care" className="rv-care-section">
           <div className="rv-care-bg-glow" aria-hidden="true" />
           <div className="container rv-care-inner rv-care-blurred" aria-hidden="true" inert>

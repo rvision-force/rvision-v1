@@ -12,6 +12,7 @@ const SELECTORS = [
   '.rv-gv-step',
   '.rv-entry-card',
   '.rv-cta-band-inner > *',
+  '.fl-feature',
 ].join(',')
 
 export function useScrollReveal(path) {
