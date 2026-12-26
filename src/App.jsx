@@ -13,6 +13,7 @@ import AutomationSuitePage from './pages/AutomationSuitePage'
 import SolutionsPage from './pages/SolutionsPage'
 import AutomationStudioPage from './pages/AutomationStudioPage'
 import './App.css'
+import './motion.css'
 
 const ROUTES = {
   '/': HomePage,

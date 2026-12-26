@@ -1,9 +1,11 @@
 import { useApp } from '../AppContext'
+import { useSpotlight } from '../useSpotlight'
 import { SOLUTIONS } from '../config/content'
 import { CheckCircleIcon, GiftIcon } from '../components/Icons'
 
 export default function SolutionsPage() {
   const { openGiveawayForm } = useApp()
+  const cardProps = useSpotlight(SOLUTIONS.length)
   return (
     <>
         <section id="solutions" className="rv-section">
@@ -19,10 +21,10 @@ export default function SolutionsPage() {
             </div>
 
             <div className="rv-solutions-grid">
-              {SOLUTIONS.map((item) => {
+              {SOLUTIONS.map((item, i) => {
                 const Icon = item.icon
                 return (
-                  <article key={item.title} className="rv-solution-card">
+                  <article key={item.title} {...cardProps(i, 'rv-solution-card')}>
                     <div className="rv-solution-top">
                       <span className={`rv-icon-box rv-icon-${item.accent}`}>
                         <Icon size={22} />

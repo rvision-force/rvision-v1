@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useApp } from '../AppContext'
 import { PILLARS } from '../config/content'
-import rvisionCover from '../assets/rvision-cover.jpg'
-import { ArrowRightIcon, BoltIcon, CheckCircleIcon, CodeIcon, GiftIcon, GoogleFormIcon, SparklesIcon } from '../components/Icons'
+import { ArrowRightIcon, CheckCircleIcon, GiftIcon, SparklesIcon } from '../components/Icons'
+import { HeroOrbit } from '../components/HeroOrbit'
+import { useSpotlight } from '../useSpotlight'
 
 export default function HomePage() {
   const { openGiveawayForm, recentTicket } = useApp()
   const processRef = useRef(null)
+  const pillarProps = useSpotlight(PILLARS.length)
 
   useEffect(() => {
     const el = processRef.current
@@ -103,74 +105,7 @@ export default function HomePage() {
 
             {/* Hero Right Visual Panel */}
             <div className="rv-hero-visual">
-              <div className="rv-console-card">
-                <div className="rv-console-top">
-                  <div className="rv-console-dots">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <span className="rv-console-tag">rvision-engine.sys</span>
-                  <span className="rv-status-online">ACTIVE</span>
-                </div>
-
-                <div className="rv-hero-cover-wrap">
-                  <img
-                    src={rvisionCover}
-                    alt="Rvision — Build • Automate • Grow Cover"
-                    className="rv-hero-cover"
-                  />
-                </div>
-
-                <div className="rv-pipeline-list">
-                  <div className="rv-pipeline-item">
-                    <span className="rv-pipe-icon rv-pipe-blue">
-                      <BoltIcon size={16} />
-                    </span>
-                    <div className="rv-pipe-text">
-                      <strong>Workflow Automation Bot</strong>
-                      <span>Auto-syncing leads, forms &amp; reports</span>
-                    </div>
-                    <span className="rv-pipe-badge">Running</span>
-                  </div>
-
-                  <div className="rv-pipeline-item">
-                    <span className="rv-pipe-icon rv-pipe-navy">
-                      <CodeIcon size={16} />
-                    </span>
-                    <div className="rv-pipe-text">
-                      <strong>Web &amp; Software Suite</strong>
-                      <span>Custom portals, APIs &amp; dashboards</span>
-                    </div>
-                    <span className="rv-pipe-badge">Deployed</span>
-                  </div>
-                </div>
-
-                {/* Embedded Giveaway Card inside Hero Console */}
-                <div className="rv-hero-giveaway-box">
-                  <div className="rv-giveaway-box-head">
-                    <span className="rv-giveaway-live-badge">
-                      <span className="rv-live-dot" /> ACTIVE GIVEAWAY
-                    </span>
-                    <span className="rv-gform-chip">
-                      <GoogleFormIcon size={13} /> Google Form
-                    </span>
-                  </div>
-                  <h3>Facebook Account Giveaway</h3>
-                  <p>
-                    Click <strong>FB Account </strong> to open the form and submit
-                    your Name, Email &amp; WhatsApp number.
-                  </p>
-                  <button
-                    type="button"
-                    className="rv-btn rv-btn-orange rv-btn-full"
-                    onClick={openGiveawayForm}
-                  >
-                    <GiftIcon size={17} />
-                    Free Entry — Enter Now
-                  </button>
-                </div>
-              </div>
+              <HeroOrbit />
             </div>
           </div>
         </section>
@@ -193,7 +128,7 @@ export default function HomePage() {
               {PILLARS.map((pillar, i) => (
                 <div
                   key={pillar.title}
-                  className="rv-pillar-card"
+                  {...pillarProps(i, 'rv-pillar-card')}
                   style={{ '--i': i }}
                 >
                   <span className={`rv-pillar-num rv-pillar-${pillar.color}`}>

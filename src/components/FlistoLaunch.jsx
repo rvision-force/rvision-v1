@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import flistoIcon from '../assets/flisto-icon.png'
 import { Celebration } from './Celebration'
+import { useSpotlight } from '../useSpotlight'
 import { BoltIcon, CheckCircleIcon, ShieldIcon, SparklesIcon } from './Icons'
 import './FlistoLaunch.css'
 
@@ -55,6 +56,7 @@ function useCountdown() {
 export function FlistoLaunch() {
   const { done, units } = useCountdown()
   const [burst, setBurst] = useState(0)
+  const cardProps = useSpotlight(FEATURES.length)
 
   return (
     <section className="fl-section" aria-labelledby="flisto-title">
@@ -122,7 +124,7 @@ export function FlistoLaunch() {
 
         <div className="fl-features">
           {FEATURES.map((feature, i) => (
-            <article key={feature.title} className="fl-feature">
+            <article key={feature.title} {...cardProps(i, 'fl-feature')}>
               <span className="fl-feature-num">0{i + 1}</span>
               <h3>{feature.title}</h3>
               <p>{feature.text}</p>
