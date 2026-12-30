@@ -5,15 +5,16 @@ import { LaunchShow } from './LaunchShow'
 import { useSpotlight } from '../useSpotlight'
 import { BoltIcon, CheckCircleIcon, ShieldIcon, SparklesIcon } from './Icons'
 import './FlistoLaunch.css'
+import { REHEARSAL_PATH } from '../rehearsal'
 
 // New Year's night, in the visitor's own time zone
 const LAUNCH_AT = new Date(2027, 0, 1, 0, 0, 0).getTime()
 
 // Rehearsals and video takes, without moving the real launch:
-//   ?rehearsal=21:00  ends today at 9 PM
-//   ?rehearsal=15s    ends 15 seconds after the page loads
+//   /launching=21:00  ends today at 9 PM
+//   /launching=20s    ends 20 seconds after the page loads
 function getLaunchTime() {
-  const value = new URLSearchParams(window.location.search).get('rehearsal') || ''
+  const value = window.location.pathname.match(REHEARSAL_PATH)?.[1] || ''
   const seconds = value.match(/^(\d+)s$/)
   if (seconds) return Date.now() + Number(seconds[1]) * 1000
   const clock = value.match(/^([01]?\d|2[0-3]):([0-5]\d)$/)

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import rvisionLogo from './assets/rvision-logo.png'
 import rvisionLogoDark from './assets/rvision-logo-dark.jpg'
 import { AppContext } from './AppContext'
+import { REHEARSAL_PATH } from './rehearsal'
 import { useScrollReveal } from './useScrollReveal'
 import { scrollToTop, useSmoothScroll } from './smoothScroll'
 import { EarlyAccessModal } from './components/EarlyAccessModal'
@@ -33,6 +34,8 @@ const NAV_LINKS = [
 
 const getPath = () => {
   const p = window.location.pathname.replace(/\/+$/, '') || '/'
+  // rehearsal links show the page the product is on
+  if (REHEARSAL_PATH.test(p)) return '/automation-suite'
   return ROUTES[p] ? p : '/'
 }
 
