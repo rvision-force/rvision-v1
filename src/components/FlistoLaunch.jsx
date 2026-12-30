@@ -1,12 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import flistoIcon from '../assets/flisto-icon.png'
 import { Celebration } from './Celebration'
+import { LaunchShow } from './LaunchShow'
 import { useSpotlight } from '../useSpotlight'
 import { BoltIcon, CheckCircleIcon, ShieldIcon, SparklesIcon } from './Icons'
 import './FlistoLaunch.css'
 
 // New Year's night, in the visitor's own time zone
 const LAUNCH_AT = new Date(2027, 0, 1, 0, 0, 0).getTime()
+
+// Rehearsals and video takes, without moving the real launch:
+//   ?rehearsal=21:00  ends today at 9 PM
+//   ?rehearsal=15s    ends 15 seconds after the page loads
+function getLaunchTime() {
+  const value = new URLSearchParams(window.location.search).get('rehearsal') || ''
+  const seconds = value.match(/^(\d+)s$/)
+  if (seconds) return Date.now() + Number(seconds[1]) * 1000
+  const clock = value.match(/^([01]?\d|2[0-3]):([0-5]\d)$/)
+  if (clock) return new Date().setHours(Number(clock[1]), Number(clock[2]), 0, 0)
+  return LAUNCH_AT
+}
 
 // Offered only once the countdown has ended
 const DOWNLOAD_URL =
@@ -38,15 +51,20 @@ const FEATURES = [
 ]
 
 function useCountdown() {
+  const [launchAt] = useState(getLaunchTime)
   const [now, setNow] = useState(() => Date.now())
+  // the launch show is only for people who watch the countdown end
+  const [startedEarly] = useState(() => Date.now() < launchAt)
 
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(Date.now()), 200)
     return () => clearInterval(id)
   }, [])
 
-  const left = Math.max(0, Math.floor((LAUNCH_AT - now) / 1000))
+  const left = Math.max(0, Math.ceil((launchAt - now) / 1000))
   return {
+    left,
+    startedEarly,
     done: left === 0,
     units: [
       ['Days', Math.floor(left / 86400)],
@@ -58,12 +76,16 @@ function useCountdown() {
 }
 
 export function FlistoLaunch() {
-  const { done, units } = useCountdown()
+  const { left, startedEarly, done, units } = useCountdown()
+  const [showClosed, setShowClosed] = useState(false)
+  const closeShow = useCallback(() => setShowClosed(true), [])
+  const showLaunch = startedEarly && left <= 10 && !showClosed
   const [burst, setBurst] = useState(0)
   const cardProps = useSpotlight(FEATURES.length)
 
   return (
     <section className="fl-section" aria-labelledby="flisto-title">
+      {showLaunch && <LaunchShow secondsLeft={left} downloadUrl={DOWNLOAD_URL} onClose={closeShow} />}
       <div className="container">
         <div className="fl-hero">
           <Celebration burst={burst} />

@@ -233,3 +233,60 @@
   .fl-features { grid-template-columns: 1fr; }
   .fl-box { --w: 200px; --h: 280px; }
 }
+
+/* ---- launch show ---- */
+.ls {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  overflow: auto;
+  color: #ffffff;
+  background: radial-gradient(circle at 50% 45%, #10479f 0%, #05194a 45%, #010a22 100%);
+}
+.ls .fl-celebration { position: fixed; }
+.ls-center {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.ls-kicker { font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ffd35c; }
+.ls-count { font-family: var(--font-mono); font-size: clamp(9rem, 40vw, 20rem); line-height: 1; }
+.ls-reveal img { width: clamp(110px, 22vh, 200px); }
+.ls-reveal h2 { font-size: clamp(3rem, 10vw, 7rem); line-height: 1.05; color: #ffffff; }
+.ls-reveal em { font-style: normal; color: var(--rv-amber); }
+.ls-reveal p { font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 700; color: #cfe0ff; }
+.ls-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.ls-flash, .ls-rays { position: fixed; pointer-events: none; }
+.ls-flash { inset: 0; z-index: 4; background: #ffffff; opacity: 0; }
+.ls-rays {
+  width: 160vmax;
+  height: 160vmax;
+  top: calc(50% - 80vmax);
+  left: calc(50% - 80vmax);
+  background: repeating-conic-gradient(rgba(255, 187, 0, 0.12) 0 8deg, transparent 8deg 20deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 60%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls { animation: rv-page-in 0.4s ease; }
+  .ls-count { animation: ls-beat 1s ease both; }
+  .ls-flash { animation: ls-flash 0.9s ease-out; }
+  .ls-rays { animation: fl-spin 30s linear infinite; }
+  .ls-reveal > * { animation: ls-in 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) backwards; }
+  .ls-reveal > :nth-child(2) { animation-delay: 0.35s; }
+  .ls-reveal > :nth-child(3) { animation-delay: 0.6s; }
+  .ls-reveal > :nth-child(4) { animation-delay: 1s; }
+  .ls-reveal > :nth-child(5) { animation-delay: 1.4s; }
+  .ls-reveal em { display: inline-block; animation: ls-live 1.2s ease-in-out infinite; }
+}
+@keyframes ls-beat { from { scale: 1.6; opacity: 0; } 30% { scale: 1; opacity: 1; } to { scale: 0.85; opacity: 0.6; } }
+@keyframes ls-flash { from { opacity: 0.95; } to { opacity: 0; } }
+@keyframes ls-in { from { opacity: 0; scale: 0.3; translate: 0 40px; } }
+@keyframes ls-live { 50% { scale: 1.12; text-shadow: 0 0 40px rgba(255, 187, 0, 0.9); } }
