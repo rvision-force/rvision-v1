@@ -1,0 +1,89 @@
+/* ===== Phone and tablet layout. Imported last so it wins over the base styles. ===== */
+
+/* narrow laptops / landscape tablets: give the orbit cards room */
+@media (min-width: 961px) and (max-width: 1140px) {
+  .orbit { gap: 150px 18px; }
+  .orbit-card { padding: 14px; }
+}
+
+@media (max-width: 960px) {
+  /* grid children must be allowed to shrink below their content width */
+  .rv-hero-inner > *,
+  .rv-giveaway-banner > *,
+  .rv-automation-panel > * { min-width: 0; }
+
+  /* the blurred teaser is decoration only: don't make people scroll through all of it */
+  .rv-care-inner.rv-care-blurred {
+    max-height: 760px;
+    overflow: hidden;
+  }
+
+  .rv-mobile-nav {
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .rv-mobile-nav a { padding: 13px 12px; }
+
+  .rv-footer-links a,
+  .rv-footer-link-btn { padding-block: 6px; }
+}
+
+@media (max-width: 600px) {
+  /* one-line announcement strip */
+  .rv-top-strip-inner { flex-wrap: nowrap; gap: 10px; justify-content: space-between; }
+  .rv-strip-message { min-width: 0; font-size: 0; }
+  .rv-strip-message strong { font-size: 0.74rem; white-space: nowrap; }
+  .rv-strip-colon { display: none; }
+  .rv-strip-cta { flex-shrink: 0; padding-block: 8px; font-size: 0.72rem; }
+
+  .rv-header-inner { gap: 8px; }
+  .rv-brand { min-width: 0; }
+  .rv-brand-logo { width: 150px; height: 50px; }
+  .rv-header-actions { flex-shrink: 0; gap: 8px; }
+  .rv-header-actions .rv-btn-orange { padding: 10px 14px; }
+
+  .rv-section { padding-block: 48px; }
+  .rv-section-head { margin-bottom: 28px; }
+
+  .rv-hero { padding: 28px 0 44px; }
+  .rv-hero-content h1 { font-size: clamp(1.85rem, 9vw, 2.4rem); }
+  .rv-eyebrow-pill { gap: 8px; text-align: left; font-size: 0.76rem; }
+  .rv-pill-tag { white-space: nowrap; font-size: 0.66rem; }
+  .rv-eyebrow-pill svg { flex-shrink: 0; }
+  .rv-hero-ctas { flex-direction: column; align-items: stretch; }
+  .rv-hero-trust { flex-wrap: wrap; gap: 14px 20px; }
+  .rv-trust-divider { display: none; }
+
+  .rv-btn-lg { padding: 13px 18px; font-size: 0.9rem; text-align: center; }
+
+  /* orbit becomes a compact 2 x 2 grid */
+  .orbit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .orbit-core { grid-column: 1 / -1; width: 92px; height: 92px; margin-bottom: 8px; }
+  .orbit-card { padding: 13px; }
+  .orbit-card h3 { font-size: 0.9rem; }
+  .orbit-card p { font-size: 0.76rem; }
+  .orbit-tag { padding: 3px 8px; font-size: 0.62rem; }
+
+  .rv-giveaway-banner { padding: 24px 16px; }
+  .rv-automation-tabs { display: grid; grid-template-columns: 1fr; }
+  .rv-cta-band-actions,
+  .rv-cta-band-actions .rv-btn { width: 100%; }
+
+  .fl-section { padding: 24px 0 40px; }
+  .fl-badge { font-size: 0.7rem; }
+  .fl-countdown { gap: 6px; }
+  .fl-actions { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .rv-modal-logo { display: none; }
+  .rv-modal-eyebrow { font-size: 0.64rem; }
+  .rv-modal-title { font-size: 1.08rem; }
+  .rv-modal-header { padding-block: 14px; }
+}
+
+@media (max-width: 350px) {
+  .orbit { grid-template-columns: 1fr; }
+  .rv-brand-logo { width: 132px; height: 44px; }
+}

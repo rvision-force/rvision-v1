@@ -14,6 +14,7 @@ import SolutionsPage from './pages/SolutionsPage'
 import AutomationStudioPage from './pages/AutomationStudioPage'
 import './App.css'
 import './motion.css'
+import './mobile.css'
 
 const ROUTES = {
   '/': HomePage,
@@ -95,7 +96,7 @@ function App() {
           <div className="rv-strip-message">
             <span className="rv-live-dot" aria-hidden="true" />
             <span>
-              <strong>LIVE GIVEAWAY:</strong> Rvision Facebook Account Giveaway is
+              <strong>LIVE GIVEAWAY<span className="rv-strip-colon">:</span></strong> Rvision Facebook Account Giveaway is
               now open!
             </span>
           </div>
