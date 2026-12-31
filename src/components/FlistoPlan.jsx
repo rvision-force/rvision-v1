@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FREE_TRIAL, STANDARD_PLAN, SUPPORT_NUMBER, whatsAppLink } from '../config/flisto'
+import { APPLY_LINK, STANDARD_PLAN, SUPPORT_NUMBER, whatsAppLink } from '../config/flisto'
 import { CheckCircleIcon, SparklesIcon, WhatsAppIcon } from './Icons'
 
 const INCLUDED = [
@@ -30,9 +30,6 @@ export function FlistoPlan() {
           <SparklesIcon size={14} /> Subscription plan
         </span>
         <h2>{STANDARD_PLAN.name}</h2>
-        <p className="fl-trial">
-          🎁 Free {FREE_TRIAL.days}-day trial for the first {FREE_TRIAL.customers} customers
-        </p>
         <p className="fl-price">
           <strong>{STANDARD_PLAN.pkr}</strong>
           <span>/ {STANDARD_PLAN.period}</span>
@@ -49,11 +46,11 @@ export function FlistoPlan() {
         </ul>
         <a
           className="rv-btn rv-btn-orange rv-btn-lg rv-btn-full"
-          href={whatsAppLink(`Hi, I want to claim the free ${FREE_TRIAL.days}-day Flisto trial.`)}
+          href={APPLY_LINK}
           target="_blank"
           rel="noreferrer"
         >
-          Claim free trial on WhatsApp
+          Apply for subscription
         </a>
       </article>
 
