@@ -77,7 +77,7 @@ function useCountdown() {
   }
 }
 
-export function FlistoLaunch() {
+export function FlistoLaunch({ children }) {
   const { left, startedEarly, done, units } = useCountdown()
   const [showClosed, setShowClosed] = useState(false)
   const closeShow = useCallback(() => setShowClosed(true), [])
@@ -86,6 +86,7 @@ export function FlistoLaunch() {
   const cardProps = useSpotlight(FEATURES.length)
 
   return (
+    <>
     <section className="fl-section" aria-labelledby="flisto-title">
       {showLaunch && <LaunchShow secondsLeft={left} downloadUrl={DOWNLOAD_URL} onClose={closeShow} />}
       <div className="container">
@@ -170,5 +171,7 @@ export function FlistoLaunch() {
         </div>
       </div>
     </section>
+      {!done && children}
+    </>
   )
 }

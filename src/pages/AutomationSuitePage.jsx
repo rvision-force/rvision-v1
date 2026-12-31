@@ -12,8 +12,8 @@ export default function AutomationSuitePage() {
   const activeCareModule = AI_CARE_MODULES.find((m) => m.id === activeCareModuleId) || AI_CARE_MODULES[0]
   return (
     <>
-        <FlistoLaunch />
-
+        {/* the teaser inside is shown only until Flisto launches */}
+        <FlistoLaunch>
         <section id="ai-care" className="rv-care-section">
           <div className="rv-care-bg-glow" aria-hidden="true" />
           <div className="container rv-care-inner rv-care-blurred" aria-hidden="true" inert>
@@ -303,6 +303,7 @@ export default function AutomationSuitePage() {
             </div>
           </div>
         </section>
+        </FlistoLaunch>
     </>
   )
 }
