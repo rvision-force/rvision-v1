@@ -269,6 +269,7 @@
   background: rgba(255, 187, 0, 0.12);
   font-weight: 700;
 }
+.ls-price small { display: block; font-size: 0.85rem; font-weight: 600; color: #cfe0ff; }
 .ls-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
 .ls-flash, .ls-rays { position: fixed; pointer-events: none; }
 .ls-flash { inset: 0; z-index: 4; background: #ffffff; opacity: 0; }
@@ -326,6 +327,14 @@
   color: var(--rv-blue);
 }
 .fl-plan h2 { margin: 8px 0; }
+.fl-trial {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 85, 0, 0.1);
+  font-weight: 800;
+  color: var(--rv-navy);
+}
 .fl-price strong { font-size: clamp(2rem, 7vw, 2.8rem); color: var(--rv-navy); }
 .fl-price span { margin-left: 6px; }
 .fl-usd { font-weight: 700; color: var(--rv-orange); }

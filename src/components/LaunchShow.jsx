@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import flistoIcon from '../assets/flisto-icon.png'
 import { Celebration } from './Celebration'
-import { STANDARD_PLAN } from '../config/flisto'
+import { FREE_TRIAL, STANDARD_PLAN } from '../config/flisto'
 
 // Full-screen moment: the last ten seconds, then the reveal.
 export function LaunchShow({ secondsLeft, downloadUrl, onClose }) {
@@ -50,7 +50,10 @@ export function LaunchShow({ secondsLeft, downloadUrl, onClose }) {
             </h2>
             <p>Secure · Fast · Reliable</p>
             <span className="ls-price">
-              Standard plan · {STANDARD_PLAN.pkr} (about {STANDARD_PLAN.usd}) / {STANDARD_PLAN.period}
+              🎁 Free {FREE_TRIAL.days}-day trial for the first {FREE_TRIAL.customers} customers
+              <small>
+                Then {STANDARD_PLAN.pkr} (about {STANDARD_PLAN.usd}) / {STANDARD_PLAN.period}
+              </small>
             </span>
             <div className="ls-actions">
               <a href={downloadUrl} className="rv-btn rv-btn-orange rv-btn-lg">
