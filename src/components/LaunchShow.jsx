@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import flistoIcon from '../assets/flisto-icon.png'
 import { Celebration } from './Celebration'
+import { STANDARD_PLAN } from '../config/flisto'
 
 // Full-screen moment: the last ten seconds, then the reveal.
 export function LaunchShow({ secondsLeft, downloadUrl, onClose }) {
@@ -48,6 +49,9 @@ export function LaunchShow({ secondsLeft, downloadUrl, onClose }) {
               Flisto is <em>LIVE</em>
             </h2>
             <p>Secure · Fast · Reliable</p>
+            <span className="ls-price">
+              Standard plan · {STANDARD_PLAN.pkr} (about {STANDARD_PLAN.usd}) / {STANDARD_PLAN.period}
+            </span>
             <div className="ls-actions">
               <a href={downloadUrl} className="rv-btn rv-btn-orange rv-btn-lg">
                 Download for Windows

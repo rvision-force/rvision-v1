@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import flistoIcon from '../assets/flisto-icon.png'
 import { Celebration } from './Celebration'
 import { LaunchShow } from './LaunchShow'
+import { FlistoPlan } from './FlistoPlan'
 import { useSpotlight } from '../useSpotlight'
 import { BoltIcon, CheckCircleIcon, ShieldIcon, SparklesIcon } from './Icons'
 import './FlistoLaunch.css'
@@ -155,6 +156,8 @@ export function FlistoLaunch() {
             <div className="fl-shadow" />
           </div>
         </div>
+
+        {done && <FlistoPlan />}
 
         <div className="fl-features">
           {FEATURES.map((feature, i) => (
