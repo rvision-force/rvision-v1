@@ -329,6 +329,23 @@
   color: var(--rv-blue);
 }
 .fl-plan h2 { margin: 8px 0; }
+.fl-alert {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border: 2px solid #e5391f;
+  border-radius: 12px;
+  background: #fff1ee;
+  color: #b3240f;
+  font-weight: 800;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fl-alert { animation: fl-alert 1.6s ease-in-out infinite; }
+}
+@keyframes fl-alert {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 57, 31, 0.45); scale: 1; }
+  50% { box-shadow: 0 0 0 8px rgba(229, 57, 31, 0); scale: 1.02; }
+}
 .fl-price strong { font-size: clamp(2rem, 7vw, 2.8rem); color: var(--rv-navy); }
 .fl-price span { margin-left: 6px; }
 .fl-usd { font-weight: 700; color: var(--rv-orange); }

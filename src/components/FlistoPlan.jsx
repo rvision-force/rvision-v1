@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { APPLY_LINK, STANDARD_PLAN, SUPPORT_NUMBER, whatsAppLink } from '../config/flisto'
+import { APPLY_LINK, OFFER_LIMIT, STANDARD_PLAN, SUPPORT_NUMBER, whatsAppLink } from '../config/flisto'
 import { CheckCircleIcon, SparklesIcon, WhatsAppIcon } from './Icons'
 
 const INCLUDED = [
@@ -44,6 +44,9 @@ export function FlistoPlan() {
             </li>
           ))}
         </ul>
+        <p className="fl-alert" role="note">
+          ⚠️ Limited to the first {OFFER_LIMIT} people only
+        </p>
         <a
           className="rv-btn rv-btn-orange rv-btn-lg rv-btn-full"
           href={APPLY_LINK}

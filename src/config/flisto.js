@@ -7,6 +7,9 @@ export const STANDARD_PLAN = {
   period: 'month',
 }
 
+// The site does not count subscriptions: remove the alert once these are taken
+export const OFFER_LIMIT = 10
+
 export const SUPPORT_NUMBER = '+1 672 206 0186'
 
 export const whatsAppLink = (message) =>
