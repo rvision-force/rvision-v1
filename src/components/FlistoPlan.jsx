@@ -8,6 +8,8 @@ const INCLUDED = [
   'Scheduling, renewing and relisting',
   'Account health checks',
   'WhatsApp assistance',
+  '2 free Facebook accounts',
+  'Access to all Facebook Marketplace solutions',
 ]
 
 export function FlistoPlan() {
@@ -26,6 +28,7 @@ export function FlistoPlan() {
   return (
     <div className="fl-offer">
       <article className="fl-plan">
+        <span className="fl-off">{STANDARD_PLAN.discount}</span>
         <span className="fl-plan-tag">
           <SparklesIcon size={14} /> Subscription plan
         </span>

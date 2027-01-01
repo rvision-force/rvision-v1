@@ -5,6 +5,7 @@ export const STANDARD_PLAN = {
   // about 278 PKR to the dollar
   usd: '$1.08',
   period: 'month',
+  discount: '70% OFF',
 }
 
 // The site does not count subscriptions: remove the alert once these are taken

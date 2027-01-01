@@ -317,7 +317,35 @@
   border: 1px solid var(--rv-border);
   box-shadow: var(--rv-shadow-sm);
 }
-.fl-plan { border: 2px solid var(--rv-orange); }
+.fl-plan { position: relative; border: 2px solid var(--rv-orange); }
+.fl-off {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 10px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  background: radial-gradient(circle at 35% 30%, #ff7a3d, #e5211f 70%);
+  border: 3px dashed #ffffff;
+  box-shadow: 0 10px 24px rgba(229, 33, 31, 0.4);
+  rotate: 12deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fl-off { animation: fl-off 1.8s ease-in-out infinite; }
+}
+@keyframes fl-off {
+  0%, 100% { scale: 1; rotate: 12deg; }
+  50% { scale: 1.12; rotate: -8deg; }
+}
 .fl-plan-tag, .fl-help-tag {
   display: inline-flex;
   align-items: center;
@@ -365,5 +393,7 @@
 }
 @media (max-width: 480px) {
   .fl-plan, .fl-help { padding: 20px; }
+  .fl-off { width: 74px; height: 74px; font-size: 1.05rem; top: 14px; right: 12px; }
+  .fl-plan-tag { max-width: calc(100% - 84px); }
   .fl-help-actions .rv-btn { width: 100%; }
 }
